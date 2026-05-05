@@ -21,13 +21,13 @@ from cloudevents.http import CloudEvent
 
 import functions_framework._function_registry as registry
 
+from functions_framework import create_app, exceptions
+
 # Conditional import for Starlette
 if sys.version_info >= (3, 8):
     from starlette.testclient import TestClient as StarletteTestClient
 else:
     StarletteTestClient = None
-
-from functions_framework import create_app
 
 # Conditional import for async functionality
 if sys.version_info >= (3, 8):
@@ -103,6 +103,45 @@ def test_http_decorator(http_decorator_client):
     resp = http_decorator_client.post("/my_path", json={"mode": "path"})
     assert resp.status_code == 200
     assert resp.text == "/my_path"
+
+
+def test_multi_entrypoint_routes_http_function():
+    source = TEST_FUNCTIONS_DIR / "decorators" / "multi_entrypoint.py"
+    client = create_app("*", source).test_client()
+
+    resp = client.post("/function_http/my_path")
+
+    assert resp.status_code == 200
+    assert resp.text == "/function_http/my_path"
+
+
+def test_multi_entrypoint_routes_cloud_event_function(cloud_event_1_0):
+    source = TEST_FUNCTIONS_DIR / "decorators" / "multi_entrypoint.py"
+    client = create_app("*", source).test_client()
+
+    headers, data = ce_conversion.to_structured(cloud_event_1_0)
+    resp = client.post("/function_cloud_event", headers=headers, data=data)
+
+    assert resp.status_code == 200
+    assert resp.text == "OK"
+
+
+def test_multi_entrypoint_root_not_found():
+    source = TEST_FUNCTIONS_DIR / "decorators" / "multi_entrypoint.py"
+    client = create_app("*", source).test_client()
+
+    resp = client.get("/")
+
+    assert resp.status_code == 404
+
+
+def test_multi_entrypoint_requires_decorated_functions():
+    source = TEST_FUNCTIONS_DIR / "http_trigger" / "main.py"
+
+    with pytest.raises(exceptions.FunctionsFrameworkException) as excinfo:
+        create_app("*", source)
+
+    assert "requires at least one function registered" in str(excinfo.value)
 
 
 def test_aio_sync_cloud_event_decorator(cloud_event_1_0):

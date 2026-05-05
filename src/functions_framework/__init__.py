@@ -306,6 +306,108 @@ def _configure_app(app, function, signature_type):
         )
 
 
+def _configure_multi_entrypoint_app(app, source, source_module, signature_type):
+    registered_functions = sorted(_function_registry.REGISTRY_MAP)
+    if not registered_functions:
+        raise FunctionsFrameworkException(
+            "Target '*' requires at least one function registered with a "
+            "functions_framework decorator."
+        )
+
+    asgi_functions = [
+        func_name
+        for func_name in registered_functions
+        if func_name in _function_registry.ASGI_FUNCTIONS
+    ]
+    if asgi_functions:
+        raise FunctionsFrameworkException(
+            "Target '*' does not support @functions_framework.aio decorators in "
+            "WSGI mode. Found: {functions}".format(
+                functions=", ".join(sorted(asgi_functions))
+            )
+        )
+
+    app.url_map.add(
+        werkzeug.routing.Rule(
+            "/",
+            endpoint="multi_entrypoint_root",
+            methods=["GET", "POST", "PUT", "DELETE", "OPTIONS", "HEAD", "PATCH"],
+        )
+    )
+    app.view_functions["multi_entrypoint_root"] = lambda: flask.abort(
+        404, description="Not Found"
+    )
+
+    for func_name in registered_functions:
+        function = _function_registry.get_user_function(
+            source, source_module, func_name
+        )
+        func_signature_type = (
+            _function_registry.REGISTRY_MAP.get(func_name)
+            or signature_type
+            or os.environ.get(
+                _function_registry.FUNCTION_SIGNATURE_TYPE,
+                _function_registry.HTTP_SIGNATURE_TYPE,
+            )
+        )
+        _configure_function_routes(app, func_name, function, func_signature_type)
+
+
+def _configure_function_routes(app, func_name, function, signature_type):
+    endpoint = "run_{func_name}".format(func_name=func_name)
+    route = "/{func_name}".format(func_name=func_name)
+    nested_route = "/{func_name}/<path:path>".format(func_name=func_name)
+
+    if signature_type == _function_registry.HTTP_SIGNATURE_TYPE:
+        app.url_map.add(
+            werkzeug.routing.Rule(route, defaults={"path": ""}, endpoint=endpoint)
+        )
+        app.url_map.add(werkzeug.routing.Rule(nested_route, endpoint=endpoint))
+        app.view_functions[endpoint] = _http_view_func_wrapper(function, flask.request)
+        app.after_request(read_request)
+    elif signature_type == _function_registry.BACKGROUNDEVENT_SIGNATURE_TYPE:
+        app.url_map.add(
+            werkzeug.routing.Rule(
+                route, defaults={"path": ""}, endpoint=endpoint, methods=["POST"]
+            )
+        )
+        app.url_map.add(
+            werkzeug.routing.Rule(nested_route, endpoint=endpoint, methods=["POST"])
+        )
+        app.view_functions[endpoint] = _event_view_func_wrapper(function, flask.request)
+    elif signature_type == _function_registry.CLOUDEVENT_SIGNATURE_TYPE:
+        app.url_map.add(
+            werkzeug.routing.Rule(
+                route, defaults={"path": ""}, endpoint=endpoint, methods=["POST"]
+            )
+        )
+        app.url_map.add(
+            werkzeug.routing.Rule(nested_route, endpoint=endpoint, methods=["POST"])
+        )
+        app.view_functions[endpoint] = _cloud_event_view_func_wrapper(
+            function, flask.request
+        )
+    elif signature_type == _function_registry.TYPED_SIGNATURE_TYPE:
+        app.url_map.add(
+            werkzeug.routing.Rule(
+                route, defaults={"path": ""}, endpoint=endpoint, methods=["POST"]
+            )
+        )
+        app.url_map.add(
+            werkzeug.routing.Rule(nested_route, endpoint=endpoint, methods=["POST"])
+        )
+        input_type = _function_registry.get_func_input_type(function.__name__)
+        app.view_functions[endpoint] = _typed_event_func_wrapper(
+            function, flask.request, input_type
+        )
+    else:
+        raise FunctionsFrameworkException(
+            "Invalid signature type: {signature_type}".format(
+                signature_type=signature_type
+            )
+        )
+
+
 def read_request(response):
     """
     Force the framework to read the entire request before responding, to avoid
@@ -385,9 +487,14 @@ def create_app(target=None, source=None, signature_type=None):
     with _app.app_context():
         try:
             spec.loader.exec_module(source_module)
-            function = _function_registry.get_user_function(
-                source, source_module, target
-            )
+            if target == "*":
+                _configure_multi_entrypoint_app(
+                    _app, source, source_module, signature_type
+                )
+            else:
+                function = _function_registry.get_user_function(
+                    source, source_module, target
+                )
         except Exception as e:
             if werkzeug.serving.is_running_from_reloader():
                 # When reloading, print out the error immediately, but raise
@@ -404,6 +511,9 @@ def create_app(target=None, source=None, signature_type=None):
                 # When not reloading, raise the error immediately so the
                 # command fails.
                 raise e from None
+
+    if target == "*":
+        return _app
 
     use_asgi = target in _function_registry.ASGI_FUNCTIONS
     if use_asgi:

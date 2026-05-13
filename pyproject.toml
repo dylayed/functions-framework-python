@@ -1,38 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "functions-framework"
 version = "3.10.1"
 description = "An open source FaaS (Function as a service) framework for writing portable Python functions -- brought to you by the Google Cloud Functions team."
 readme = "README.md"
 requires-python = ">=3.7, <4"
-# Once we drop support for Python 3.7 and 3.8, this can become
-# license = "Apache-2.0"
-license = { text = "Apache-2.0" }
-authors = [{ name = "Google LLC", email = "googleapis-packages@google.com" }]
-maintainers = [
+authors = [
   { name = "Google LLC", email = "googleapis-packages@google.com" },
 ]
-keywords = ["functions-framework"]
 classifiers = [
-  "Development Status :: 5 - Production/Stable",
-  "Intended Audience :: Developers",
-  "Programming Language :: Python :: 3.7",
-  "Programming Language :: Python :: 3.8",
-  "Programming Language :: Python :: 3.9",
-  "Programming Language :: Python :: 3.10",
-  "Programming Language :: Python :: 3.11",
-  "Programming Language :: Python :: 3.12",
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
 ]
+keywords = ["functions-framework"]
 dependencies = [
-  "flask>=2.0,<4.0",
-  "click>=7.0,<9.0",
-  "watchdog>=1.0.0",
-  "gunicorn>=22.0.0; platform_system!='Windows'",
-  "cloudevents>=1.11.0,<=1.12.0",                   # Must support python 3.8
-  "Werkzeug>=0.14,<4.0.0",
-  "starlette>=0.37.0,<1.0.0; python_version>='3.8'",
-  "uvicorn>=0.18.0,<1.0.0; python_version>='3.8'",
-  "uvicorn-worker>=0.2.0,<1.0.0; python_version>='3.8'",
+    "flask>=1.0,<4.0",
+    "click>=7.0,<9.0",
+    "watchdog>=1.0.0",
+    "gunicorn>=22.0.0; platform_system!='Windows'",
+    "cloudevents>=1.2.0,<2.0.0",
+    "Werkzeug>=0.14,<4.0.0",
 ]
+
+[project.optional-dependencies]
+async = ["starlette>=0.37.0,<1.0.0"]
 
 [project.urls]
 Homepage = "https://github.com/googlecloudplatform/functions-framework-python"
@@ -44,25 +45,9 @@ functions_framework = "functions_framework._cli:_cli"
 functions-framework-python = "functions_framework._cli:_cli"
 functions_framework_python = "functions_framework._cli:_cli"
 
-[build-system]
-requires = ["setuptools>=61.0.0"]
-build-backend = "setuptools.build_meta"
-
 [tool.setuptools.packages.find]
 where = ["src"]
+namespaces = true
 
 [tool.setuptools.package-data]
 functions_framework = ["py.typed"]
-
-[tool.setuptools.package-dir]
-"" = "src"
-
-[dependency-groups]
-dev = [
-    "black>=23.3.0",
-    "build>=1.1.1",
-    "isort>=5.11.5",
-    "pretend>=1.0.9",
-    "pytest>=7.4.4",
-    "pytest-asyncio>=0.21.2",
-]

@@ -16,7 +16,6 @@ import pathlib
 import sys
 
 import pytest
-
 from cloudevents import conversion as ce_conversion
 from cloudevents.http import CloudEvent
 
@@ -38,7 +37,7 @@ TEST_DATA_DIR = pathlib.Path(__file__).resolve().parent / "test_data"
 # Python 3.5: ModuleNotFoundError does not exist
 try:
     _ModuleNotFoundError = ModuleNotFoundError
-except:
+except NameError:
     _ModuleNotFoundError = ImportError
 
 

@@ -14,8 +14,6 @@
 
 """Function used to test handling functions using typed decorators."""
 
-import flask
-
 import functions_framework
 
 

@@ -17,8 +17,7 @@ import pathlib
 import flask
 import pretend
 import pytest
-
-from cloudevents.http import from_json, to_binary
+from cloudevents.http import from_json
 
 from functions_framework import event_conversion
 from functions_framework.exceptions import EventConversionException
@@ -451,7 +450,7 @@ def test_pubsub_emulator_request_with_invalid_message(
     req = flask.Request.from_values(json=raw_pubsub_request, path="/")
 
     with pytest.raises(EventConversionException) as exc_info:
-        cloud_event = event_conversion.background_event_to_cloud_event(req)
+        event_conversion.background_event_to_cloud_event(req)
     assert "Failed to convert Pub/Sub payload to event" in exc_info.value.args[0]
 
 

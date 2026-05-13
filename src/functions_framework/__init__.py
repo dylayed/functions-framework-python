@@ -13,7 +13,6 @@
 # limitations under the License.
 
 import functools
-import inspect
 import io
 import json
 import logging
@@ -23,14 +22,11 @@ import os.path
 import pathlib
 import sys
 import types
-
-from inspect import signature
 from typing import Callable, Type
 
 import cloudevents.exceptions as cloud_exceptions
 import flask
 import werkzeug
-
 from cloudevents.http import from_http, is_binary
 from cloudevents.http.event import CloudEvent
 

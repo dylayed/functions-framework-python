@@ -15,7 +15,6 @@ import importlib.util
 import os
 import sys
 import types
-
 from typing import Type
 
 from functions_framework.exceptions import (

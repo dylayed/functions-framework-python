@@ -13,6 +13,7 @@
 # limitations under the License.
 
 """Function used to test handling functions using decorators."""
+
 from starlette.exceptions import HTTPException
 
 import functions_framework.aio

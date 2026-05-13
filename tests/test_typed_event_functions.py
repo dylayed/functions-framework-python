@@ -23,7 +23,7 @@ TEST_FUNCTIONS_DIR = pathlib.Path(__file__).resolve().parent / "test_functions"
 # Python 3.5: ModuleNotFoundError does not exist
 try:
     _ModuleNotFoundError = ModuleNotFoundError
-except:
+except NameError:
     _ModuleNotFoundError = ImportError
 
 
@@ -93,14 +93,14 @@ def test_typed_string_return(typed_decorator_client):
 def test_missing_from_dict_typed_decorator():
     source = TEST_FUNCTIONS_DIR / "typed_events" / "missing_from_dict.py"
     target = "function_typed_missing_from_dict"
-    with pytest.raises(FunctionsFrameworkException) as excinfo:
+    with pytest.raises(FunctionsFrameworkException):
         create_app(target, source).test_client()
 
 
 def test_mismatch_types_typed_decorator():
     source = TEST_FUNCTIONS_DIR / "typed_events" / "mismatch_types.py"
     target = "function_typed_mismatch_types"
-    with pytest.raises(FunctionsFrameworkException) as excinfo:
+    with pytest.raises(FunctionsFrameworkException):
         create_app(target, source).test_client()
 
 

@@ -16,7 +16,6 @@ import json
 import pathlib
 import re
 import sys
-
 from functools import partial
 from unittest.mock import Mock
 
@@ -379,5 +378,7 @@ async def test_maintains_execution_id_for_concurrent_requests(monkeypatch, capsy
     logs = record.err.strip().split("\n")
     logs_as_json = tuple(json.loads(log) for log in logs)
 
-    sort_key = lambda d: d["message"]
+    def sort_key(d):
+        return d["message"]
+
     assert sorted(logs_as_json, key=sort_key) == sorted(expected_logs, key=sort_key)

@@ -12,18 +12,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import os
 import pathlib
 import sys
 
 import pretend
 import pytest
-
 from click.testing import CliRunner
 
 import functions_framework
 import functions_framework._function_registry as _function_registry
-
 from functions_framework._cli import _cli
 
 # Conditional import for Starlette (Python 3.8+)

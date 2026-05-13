@@ -14,6 +14,7 @@
 
 import functions_framework.aio
 
+
 @functions_framework.aio.http
 async def hello_async_http(request):
     """
@@ -25,6 +26,7 @@ async def hello_async_http(request):
         (e.g. `starlette.responses.Response`).
     """
     return "Hello, async world!"
+
 
 @functions_framework.aio.cloud_event
 async def hello_async_cloudevent(cloud_event):

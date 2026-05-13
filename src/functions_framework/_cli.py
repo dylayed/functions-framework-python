@@ -12,11 +12,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import os
 
 import click
 
-from functions_framework import _function_registry, create_app
+from functions_framework import create_app
 from functions_framework._http import create_server
 
 

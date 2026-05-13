@@ -16,7 +16,6 @@ import json
 import pretend
 import pytest
 import werkzeug
-
 from cloudevents.http import from_http
 
 import functions_framework

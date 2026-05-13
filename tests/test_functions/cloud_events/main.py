@@ -13,6 +13,7 @@
 # limitations under the License.
 
 """Function used to test handling CloudEvent functions."""
+
 import flask
 
 

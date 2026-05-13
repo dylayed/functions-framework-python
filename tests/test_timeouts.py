@@ -14,7 +14,6 @@
 import pathlib
 import socket
 import time
-
 from multiprocessing import Process
 
 import pytest
@@ -23,7 +22,7 @@ import requests
 ff_gunicorn = pytest.importorskip("functions_framework._http.gunicorn")
 
 
-from functions_framework import create_app
+from functions_framework import create_app  # noqa: E402
 
 TEST_FUNCTIONS_DIR = pathlib.Path(__file__).resolve().parent / "test_functions"
 TEST_HOST = "0.0.0.0"
@@ -261,5 +260,5 @@ def _wait_for_no_listen(host, port, timeout=10):
                         "Waited too long for port {} on host {} to stop accepting "
                         "connections.".format(port, host)
                     )
-        except OSError as ex:
+        except OSError:
             break

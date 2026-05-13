@@ -14,7 +14,6 @@
 
 
 import inspect
-
 from inspect import signature
 
 from functions_framework import _function_registry
@@ -40,7 +39,7 @@ def register_typed_event(decorator_type, func):
             "Function signature is missing an input parameter."
             "The function should be defined as 'def your_fn(in: inputType)'"
         )
-    except Exception as e:
+    except Exception:
         raise FunctionsFrameworkException(
             "Functions using the @typed decorator must provide "
             "the type of the input parameter by specifying @typed(inputType) and/or using python "
@@ -70,13 +69,13 @@ decorator or through the parameter annotation in the user function
 
 
 def _select_input_type(decorator_type, annotation_type):
-    if decorator_type == None and annotation_type is inspect._empty:
+    if decorator_type is None and annotation_type is inspect._empty:
         raise TypeError(
             "The function defined does not contain Type of the input object."
         )
 
     if (
-        decorator_type != None
+        decorator_type is not None
         and annotation_type is not inspect._empty
         and decorator_type != annotation_type
     ):
@@ -87,7 +86,7 @@ def _select_input_type(decorator_type, annotation_type):
             )
         )
 
-    if decorator_type == None:
+    if decorator_type is None:
         return annotation_type
     return decorator_type
 

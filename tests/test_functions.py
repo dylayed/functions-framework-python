@@ -27,7 +27,6 @@ else:
     StarletteTestClient = None
 
 import functions_framework
-
 from functions_framework import LazyWSGIApp, create_app, errorhandler, exceptions
 
 if sys.version_info >= (3, 8):
@@ -41,7 +40,7 @@ TEST_FUNCTIONS_DIR = pathlib.Path.cwd() / "tests" / "test_functions"
 # Python 3.5: ModuleNotFoundError does not exist
 try:
     _ModuleNotFoundError = ModuleNotFoundError
-except:
+except NameError:
     _ModuleNotFoundError = ImportError
 
 
@@ -431,7 +430,7 @@ def test_invalid_signature_type(create_app):
     source = TEST_FUNCTIONS_DIR / "http_trigger" / "main.py"
     target = "function"
 
-    with pytest.raises(exceptions.FunctionsFrameworkException) as excinfo:
+    with pytest.raises(exceptions.FunctionsFrameworkException):
         create_app(target, source, "invalid_signature_type")
 
 
@@ -501,7 +500,7 @@ def test_lazy_wsgi_app(monkeypatch, target, source, signature_type):
     # Test that it's lazy
     lazy_app = LazyWSGIApp(target, source, signature_type)
 
-    assert lazy_app.app == None
+    assert lazy_app.app is None
 
     args = [pretend.stub(), pretend.stub()]
     kwargs = {"a": pretend.stub(), "b": pretend.stub()}

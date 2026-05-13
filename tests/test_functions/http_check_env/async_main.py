@@ -13,6 +13,7 @@
 # limitations under the License.
 
 """Function used in Worker tests of environment variables setup."""
+
 import os
 
 X_GOOGLE_FUNCTION_NAME = "gcf-function"

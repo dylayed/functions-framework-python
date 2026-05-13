@@ -17,7 +17,6 @@ import sys
 import flask
 import pretend
 import pytest
-
 from starlette.applications import Starlette
 
 import functions_framework._http

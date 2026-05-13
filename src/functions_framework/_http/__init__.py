@@ -31,7 +31,7 @@ class HTTPServer:
                     from functions_framework._http.gunicorn import GunicornApplication
 
                     self.server_class = GunicornApplication
-                except ImportError as e:
+                except ImportError:
                     self.server_class = FlaskApplication
         else:  # pragma: no cover
             if self.debug:
@@ -43,7 +43,7 @@ class HTTPServer:
                     from functions_framework._http.gunicorn import UvicornApplication
 
                     self.server_class = UvicornApplication
-                except ImportError as e:
+                except ImportError:
                     from functions_framework._http.asgi import StarletteApplication
 
                     self.server_class = StarletteApplication

@@ -3,7 +3,7 @@ name = "functions-framework"
 version = "3.10.1"
 description = "An open source FaaS (Function as a service) framework for writing portable Python functions -- brought to you by the Google Cloud Functions team."
 readme = "README.md"
-requires-python = ">=3.7, <4"
+requires-python = ">=3.8, <4"
 # Once we drop support for Python 3.7 and 3.8, this can become
 # license = "Apache-2.0"
 license = { text = "Apache-2.0" }
@@ -15,7 +15,6 @@ keywords = ["functions-framework"]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Developers",
-  "Programming Language :: Python :: 3.7",
   "Programming Language :: Python :: 3.8",
   "Programming Language :: Python :: 3.9",
   "Programming Language :: Python :: 3.10",
@@ -59,10 +58,21 @@ functions_framework = ["py.typed"]
 
 [dependency-groups]
 dev = [
-    "black>=23.3.0",
     "build>=1.1.1",
-    "isort>=5.11.5",
     "pretend>=1.0.9",
     "pytest>=7.4.4",
     "pytest-asyncio>=0.21.2",
+    "ruff>=0.3.0",
+    "pre-commit>=3.6.0",
 ]
+
+[tool.ruff]
+line-length = 88
+exclude = ["tests/test_functions/background_load_error/main.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["functions_framework", "google.cloud.functions"]

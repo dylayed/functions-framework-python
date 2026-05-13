@@ -15,7 +15,6 @@
 """Function used in Worker tests of handling HTTP functions."""
 
 from starlette.exceptions import HTTPException
-from starlette.responses import Response
 
 
 async def function(request):

@@ -13,8 +13,8 @@
 # limitations under the License.
 
 """Function used in Worker tests of legacy GCF Python 3.7 logging."""
+
 import logging
-import os
 import sys
 
 X_GOOGLE_FUNCTION_NAME = "gcf-function"

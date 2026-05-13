@@ -14,8 +14,6 @@
 
 """Async function used in Worker tests of handling HTTP functions."""
 
-import asyncio
-
 from starlette.responses import StreamingResponse
 
 

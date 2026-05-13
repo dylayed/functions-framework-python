@@ -13,6 +13,7 @@
 # limitations under the License.
 
 """Function used in Worker tests of legacy GCF Python 3.7 logging."""
+
 import logging
 
 X_GOOGLE_FUNCTION_NAME = "gcf-function"
@@ -28,6 +29,6 @@ def function(request):
     """
     try:
         raise Exception
-    except:
+    except Exception:
         logging.exception("log")
     return None

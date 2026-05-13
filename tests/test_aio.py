@@ -15,8 +15,6 @@
 import pathlib
 import re
 import sys
-import tempfile
-
 from unittest.mock import Mock, call
 
 if sys.version_info >= (3, 8):

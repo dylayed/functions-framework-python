@@ -14,8 +14,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import asyncio
-import httpx
 
+import httpx
 from cloudevents.http import CloudEvent, to_structured
 
 
@@ -33,6 +33,7 @@ async def main():
 
     async with httpx.AsyncClient() as client:
         await client.post("http://localhost:8080/", headers=headers, data=data)
+
 
 if __name__ == "__main__":
     asyncio.run(main())

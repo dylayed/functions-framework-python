@@ -15,7 +15,6 @@
 import os
 
 import gunicorn.app.base
-
 from gunicorn.workers.gthread import ThreadWorker
 
 from ..request_timeout import ThreadingTimeout

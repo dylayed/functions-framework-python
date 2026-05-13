@@ -21,6 +21,4 @@ def test_main(monkeypatch):
     _cli = pretend.call_recorder(lambda prog_name: None)
     monkeypatch.setattr(functions_framework._cli, "_cli", _cli)
 
-    from functions_framework import __main__
-
     assert _cli.calls == [pretend.call(prog_name="python -m functions_framework")]

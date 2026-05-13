@@ -15,7 +15,6 @@ import pathlib
 import sys
 
 import pytest
-
 from cloudevents import conversion as ce_conversion
 from cloudevents.http import CloudEvent
 
@@ -55,7 +54,7 @@ def clean_registries():
 # Python 3.5: ModuleNotFoundError does not exist
 try:
     _ModuleNotFoundError = ModuleNotFoundError
-except:
+except NameError:
     _ModuleNotFoundError = ImportError
 
 

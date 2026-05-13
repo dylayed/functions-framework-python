@@ -20,7 +20,6 @@ import logging
 import logging.config
 import os
 import traceback
-
 from typing import Any, Awaitable, Callable, Dict, Tuple, Union
 
 from cloudevents.http import from_http

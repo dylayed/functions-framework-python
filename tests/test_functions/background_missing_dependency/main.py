@@ -13,6 +13,7 @@
 # limitations under the License.
 
 """Function used in Worker tests of detecting missing dependency."""
+
 import nonexistentpackage
 
 

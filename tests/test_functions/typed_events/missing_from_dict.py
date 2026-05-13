@@ -13,9 +13,8 @@
 # limitations under the License.
 
 """Function used to test handling functions using typed decorators."""
-from typing import Any, TypeVar
 
-import flask
+from typing import Any, TypeVar
 
 import functions_framework
 

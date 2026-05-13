@@ -36,7 +36,6 @@ setup(
         "Development Status :: 5 - Production/Stable ",
         "Intended Audience :: Developers",
         "License :: OSI Approved :: Apache Software License",
-        "Programming Language :: Python :: 3.7",
         "Programming Language :: Python :: 3.8",
         "Programming Language :: Python :: 3.9",
         "Programming Language :: Python :: 3.10",
@@ -48,7 +47,7 @@ setup(
     package_data={"functions_framework": ["py.typed"]},
     namespace_packages=["google", "google.cloud"],
     package_dir={"": "src"},
-    python_requires=">=3.5, <4",
+    python_requires=">=3.8, <4",
     install_requires=[
         "flask>=1.0,<4.0",
         "click>=7.0,<9.0",

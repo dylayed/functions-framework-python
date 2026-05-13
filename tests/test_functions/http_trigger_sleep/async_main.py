@@ -13,6 +13,7 @@
 # limitations under the License.
 
 """Async function used in Worker tests of function execution time."""
+
 import asyncio
 
 

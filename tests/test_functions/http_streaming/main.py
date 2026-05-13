@@ -14,8 +14,6 @@
 
 """Function used in Worker tests of handling HTTP functions."""
 
-import flask
-
 from flask import Response, stream_with_context
 
 
